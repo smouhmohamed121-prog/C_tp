@@ -1,0 +1,4 @@
+nom prénom age
+Alaoui Ali 23
+Fahmi Naima 20
+Hasni Hassan 35
