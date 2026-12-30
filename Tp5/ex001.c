@@ -57,3 +57,11 @@ void afficher(Node *head){
     }
     
 }
+void affichage(Node *head){
+    Node *current = head;
+    if (current !=NULL){
+        printf("%d\t%p",current->value,current);
+        affichage(current->next);
+    }
+    else printf("NULL");
+}
