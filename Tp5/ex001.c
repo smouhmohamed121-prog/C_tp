@@ -19,18 +19,20 @@ int min (Node *head); // The min element
 bool search(Node *head, int target);
 int main(void){
 
-    Node *head = malloc(sizeof(Node));
-    if (head == NULL){
-        printf("Memory allocation failed");
-       return 1;
-    }
+    Node *head =NULL;
     int value1;
-    printf("Enter a value to insert: ");
+    printf("\nInserstion au debut ------\n");
+    printf("Enter un valeur : ");
     scanf("%d",&value1);
     head = inserer(head,value1);
-    
-    head = insererQueue(head,44);
 
+    printf("\n-------- Insersion a la fin ----- \n");
+    int value2;
+    printf("Enter un valeur :");
+    scanf("%d",&value2);
+    head = insererQueue(head,value2);
+
+    printf("\n-------- Affichage ---------------\n");
     afficher(head);
 
     printf("\n------ Affichage recursive ----\n");
@@ -55,20 +57,29 @@ return 0;}
 
 Node *inserer(Node *head,int value){
     Node *n = malloc(sizeof (Node));
-    Node *temp = head->next;
-    head->next = n;
-    n->next = temp;
-    //?temp->next =NULL;
+    if (n== NULL){
+        printf("Memory allocation failed");
+        return head;
+    }
+    n->next = head;
     n->value = value;
-return head;}
+return n;}
 Node *insererQueue(Node *head,int value){
     Node *new=malloc(sizeof(Node));
-    Node *current = head->next;
+    if (new == NULL){
+        printf("Memory allocation failed\n");
+        return head;
+    }
+    new->value = value;
+    new->next = NULL;
+    if (head == NULL){
+        return new;
+    }
+    Node *current = head;
     while(current->next != NULL){
         current = current->next;
     }
     current->next= new;
-    new->value = value;
 return head;}
 
 void afficher(Node *head){
@@ -78,6 +89,7 @@ void afficher(Node *head){
         printf("%d\t%p\n",current->value,current);
         current = current->next;
     }
+    printf("NULL");
     
 }
 void affichage(Node *head){
@@ -107,6 +119,10 @@ int sum (Node *head){ // The sum of elements in the lined list
     }
 return sum;} 
 int min(Node *head){// the min element 
+    if (head == NULL){
+        printf("Liste vide\n");
+        return 0;
+    }
     Node *current = head;
     int min = head->value;
     while(current != NULL){
