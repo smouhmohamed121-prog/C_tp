@@ -1,6 +1,7 @@
 // Inspired by the perfection of creation, engineered with precision.
 // Last code of 2026 :) But i still learning , moving forward ; Greatenest waite for me.
 // I will become the best programmer ever 
+
 #include <stdio.h>
 #include <stdlib.h>
 /*Exercice 2
@@ -46,7 +47,6 @@ int main(void){
     printf("\nLes Deux list : \n");
     afficher(li1);
 return 0;}
-
 
 Node *insererQueue(Node *head,int value){
     Node *new=malloc(sizeof(Node));
